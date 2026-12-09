@@ -1,0 +1,71 @@
+# Real-Time Vision: fatigue and posture monitoring at the computer
+# Deep Learning Basics 2026/2027, Gdańsk University of Technology
+# Vladyslav Sklema (196671), Maksym Berezhnytskyi (206458), Anastasiia Harkavchenko (206443)
+
+project:
+  seed: 42                        # fixed random seed = repeatable results
+
+paths:
+  raw_data_dir: "data/raw"              # downloaded datasets (not in the repo)
+  processed_data_dir: "data/processed"  # MediaPipe features as CSV (for the MLP)
+  logs_dir: "logs"
+  checkpoints_dir: "checkpoints"
+
+datasets:
+  fatigue:                        # DDD: driver faces, folders "Drowsy" / "Non Drowsy"
+    num_classes: 2
+    val_split: 0.20
+    test_split: 0.10              # part kept aside for testing
+    image_dir: "data/raw/ddd"     # raw frames read by the CNN + LSTM
+  eyes:                           # MRL Eye: eye crops, folders open / closed
+    num_classes: 2
+    val_split: 0.20
+    test_split: 0.10
+    image_dir: "data/raw/eyes"
+  posture:                        # Sitting Posture (Roboflow), features in data/processed
+    num_classes: 2
+    val_split: 0.20
+
+models:
+  fatigue_mlp:                    # MLP on 12 face features
+    hidden_dims: [64, 32]
+    dropout: 0.2
+  posture_mlp:                    # MLP on 10 posture features
+    hidden_dims: [64, 32]
+    dropout: 0.2
+  cnn:                            # MobileNetV3 on eye crops
+    pretrained: true              # start from ImageNet weights
+    dropout: 0.2
+    image_size: 96                # eye crops are small (~80 px)
+  cnn_lstm:                       # MobileNetV3 + LSTM on a sequence of frames
+    pretrained: true
+    freeze_backbone: false        # true = train only the LSTM (faster)
+    hidden_dim: 128
+    num_layers: 1
+    dropout: 0.2
+    image_size: 112
+    seq_len: 8                    # 8 consecutive frames of one recording
+    stride: 4                     # a new sequence every 4 frames
+
+training:
+  batch_size: 32
+  epochs: 25
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adamw"              # adamw | adam | sgd
+  early_stopping_patience: 5      # stop if val F1 does not improve for 5 epochs
+  sanity_check_steps: 100         # training steps on one batch
+  num_workers: 2                  # processes loading images (set 0 on Windows if there are errors)
+  max_images: null                # limit of training images (null = all)
+  use_tensorboard: true
+
+inference:                        # thresholds used in the demo
+  ear_alert_threshold: 0.22       # EAR below = eyes closed (rule without learning)
+  mar_yawn_threshold: 0.60        # MAR above = yawning
+  drowsy_prob_threshold: 0.55     # fatigue alert from this probability
+  posture_prob_threshold: 0.72    # posture alert from this probability
+  fatigue_smoothing_window: 5     # average of the last 5 frames
+  temporal_smoothing_window: 14   # average of the last 14 frames (posture)
+  calibration_face_scale_tol: 0.35   # face 35% bigger = leaning forward (Z axis)
+  calibration_head_drop_tol: 0.15    # head lower by 15% of the frame height = slouching (Y axis)
+  calibration_horiz_tol: 0.22        # head moved sideways by 22% of the frame width (X axis)

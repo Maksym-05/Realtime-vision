@@ -1,0 +1,40 @@
+[08:22:03] === Experiment Run: train_eyes_cnn (20261209_082203) ===
+[08:22:03] Hyperparameters:
+{
+  "task": "eyes",
+  "model": "cnn",
+  "sanity_check": false,
+  "batch_size": 32,
+  "epochs": 3,
+  "learning_rate": 0.001,
+  "optimizer": "adamw",
+  "weight_decay": 0.0001,
+  "loss": "CrossEntropyLoss",
+  "input_dim": 0,
+  "device": "cuda",
+  "image_size": 96,
+  "seq_len": 1,
+  "pretrained": true,
+  "data_dir": "/content/Realtime-vision/data/raw/eyes",
+  "max_images": 20000,
+  "data_split_mode": "by_subject (37 subjects)",
+  "data_n_images_total": 84898,
+  "data_n_train": 20000,
+  "data_n_val": 5000,
+  "data_n_test": 5000,
+  "data_pos_ratio_train": 0.54085,
+  "data_pos_ratio_val": 0.3278,
+  "data_pos_ratio_test": 0.6116
+}
+[08:22:03] ------------------------------------------------------------
+[08:22:09] Training eyes (cnn) on device=cuda | samples=20000
+[08:23:11] step=0001 | train/loss=0.0887 | val/loss=0.1377 | val/accuracy=0.9556 | val/f1_macro=0.9497 | val/roc_auc=0.9905
+[08:23:11]   -> Saved new best checkpoint (eyes_cnn_best.pt, val_f1=0.9497)
+[08:23:55] step=0002 | train/loss=0.0470 | val/loss=0.1073 | val/accuracy=0.9630 | val/f1_macro=0.9579 | val/roc_auc=0.9928
+[08:23:55]   -> Saved new best checkpoint (eyes_cnn_best.pt, val_f1=0.9579)
+[08:24:40] step=0003 | train/loss=0.0410 | val/loss=0.0995 | val/accuracy=0.9638 | val/f1_macro=0.9582 | val/roc_auc=0.9955
+[08:24:40]   -> Saved new best checkpoint (eyes_cnn_best.pt, val_f1=0.9582)
+[08:24:40] ------------------------------------------------------------
+[08:24:40] Final Summary: {
+  "best_val_f1_macro": 0.9582359897320527
+}

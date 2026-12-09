@@ -1,0 +1,48 @@
+[08:20:42] === Experiment Run: sanity_eyes_cnn (20261209_082042) ===
+[08:20:42] Hyperparameters:
+{
+  "task": "eyes",
+  "model": "cnn",
+  "sanity_check": true,
+  "batch_size": 32,
+  "epochs": 25,
+  "learning_rate": 0.001,
+  "optimizer": "adamw",
+  "weight_decay": 0.0,
+  "loss": "CrossEntropyLoss",
+  "input_dim": 0,
+  "device": "cuda",
+  "image_size": 96,
+  "seq_len": 1,
+  "pretrained": true,
+  "data_dir": "/content/Realtime-vision/data/raw/eyes",
+  "max_images": 2000,
+  "data_split_mode": "by_subject (37 subjects)",
+  "data_n_images_total": 84898,
+  "data_n_train": 2000,
+  "data_n_val": 500,
+  "data_n_test": 500,
+  "data_pos_ratio_train": 0.555,
+  "data_pos_ratio_val": 0.294,
+  "data_pos_ratio_test": 0.618
+}
+[08:20:42] ------------------------------------------------------------
+[08:20:47] Starting SANITY CHECK: Overfitting a single training batch...
+[08:20:47] Single batch shape: X=(32, 3, 96, 96), y=(32,)
+[08:20:50] step=0001 | sanity/loss=0.8730 | sanity/accuracy=0.3438
+[08:20:50] step=0010 | sanity/loss=0.0006 | sanity/accuracy=1.0000
+[08:20:50] step=0020 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:51] step=0030 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:51] step=0040 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:51] step=0050 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:51] step=0060 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:51] step=0070 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:52] step=0080 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:52] step=0090 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:52] step=0100 | sanity/loss=0.0000 | sanity/accuracy=1.0000
+[08:20:52] Sanity Check PASSED: final_loss=0.00000, final_acc=1.0000
+[08:20:52] ------------------------------------------------------------
+[08:20:52] Final Summary: {
+  "sanity_final_loss": 3.591165977923083e-06,
+  "sanity_final_acc": 1.0
+}

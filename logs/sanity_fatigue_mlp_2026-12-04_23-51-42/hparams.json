@@ -1,0 +1,12 @@
+{
+  "task": "fatigue",
+  "model": "mlp",
+  "sanity_check": true,
+  "batch_size": 32,
+  "epochs": 25,
+  "learning_rate": 0.001,
+  "optimizer": "adamw",
+  "weight_decay": 0.0,
+  "input_dim": 12,
+  "device": "cpu"
+}

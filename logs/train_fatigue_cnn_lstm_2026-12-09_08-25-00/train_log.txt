@@ -1,0 +1,40 @@
+[08:25:00] === Experiment Run: train_fatigue_cnn_lstm (20261209_082500) ===
+[08:25:00] Hyperparameters:
+{
+  "task": "fatigue",
+  "model": "cnn_lstm",
+  "sanity_check": false,
+  "batch_size": 8,
+  "epochs": 3,
+  "learning_rate": 0.001,
+  "optimizer": "adamw",
+  "weight_decay": 0.0001,
+  "loss": "CrossEntropyLoss",
+  "input_dim": 0,
+  "device": "cuda",
+  "image_size": 112,
+  "seq_len": 8,
+  "pretrained": true,
+  "data_dir": "/kaggle/input/driver-drowsiness-dataset-ddd",
+  "max_images": 12000,
+  "data_split_mode": "by_subject (28 subjects)",
+  "data_n_images_total": 41793,
+  "data_n_train": 2790,
+  "data_n_val": 2133,
+  "data_n_test": 1201,
+  "data_pos_ratio_train": 0.5051374374286467,
+  "data_pos_ratio_val": 0.567630326251016,
+  "data_pos_ratio_test": 0.4808247422680412
+}
+[08:25:00] ------------------------------------------------------------
+[08:25:05] Training fatigue (cnn_lstm) on device=cuda | samples=2790
+[08:27:40] step=0001 | train/loss=0.1916 | val/loss=2.6841 | val/accuracy=0.3380 | val/f1_macro=0.3143 | val/roc_auc=0.4665
+[08:27:40]   -> Saved new best checkpoint (fatigue_cnn_lstm_best.pt, val_f1=0.3143)
+[08:29:55] step=0002 | train/loss=0.0532 | val/loss=1.9982 | val/accuracy=0.5663 | val/f1_macro=0.5631 | val/roc_auc=0.5920
+[08:29:55]   -> Saved new best checkpoint (fatigue_cnn_lstm_best.pt, val_f1=0.5631)
+[08:32:10] step=0003 | train/loss=0.0582 | val/loss=2.0314 | val/accuracy=0.5996 | val/f1_macro=0.5738 | val/roc_auc=0.6451
+[08:32:10]   -> Saved new best checkpoint (fatigue_cnn_lstm_best.pt, val_f1=0.5738)
+[08:32:10] ------------------------------------------------------------
+[08:32:10] Final Summary: {
+  "best_val_f1_macro": 0.5738056332333816
+}
